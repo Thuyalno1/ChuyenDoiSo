@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hành trình khám phá Hà Nội</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://api.mapbox.com/mapbox-gl-js/v2.9.1/mapbox-gl.css" rel="stylesheet" />
+    <script src="https://api.mapbox.com/mapbox-gl-js/v2.9.1/mapbox-gl.js"></script>
+</head>
+<body>
+    <!-- Toggle button -->
+    <button id="toggle-management-btn" class="btn toggle-btn" aria-label="Hiện ẩn quản lý">☰</button>
+
+    <!-- Map -->
+    <div id="map"></div>
+
+    <!-- Management panel (ẩn mặc định) -->
+    <div class="sidebar" id="management-panel">
+        <div class="sidebar-header">
+            <h2><i class="fa-solid fa-map"></i> Quản lý điểm đến</h2>
+        </div>
+        <div class="sidebar-tabs">
+            <button class="tab-link active" onclick="openTab(event,'list-tab')">Danh sách</button>
+            <button class="tab-link" onclick="openTab(event,'form-tab')">Thêm/Sửa</button>
+        </div>
+        <div class="sidebar-content">
+            <div id="list-tab" class="tab-content" style="display:block;">
+                <div id="locations-list"></div>
+            </div>
+            <div id="form-tab" class="tab-content">
+                <div class="form-container">
+                    <div class="form-guide">Click vào bản đồ để lấy tọa độ hoặc nhập tay</div>
+                    <input id="location-name" placeholder="Tên địa điểm">
+                    <input id="location-lng" placeholder="Kinh độ">
+                    <input id="location-lat" placeholder="Vĩ độ">
+                    <input id="location-image" placeholder="URL ảnh (tùy chọn)">
+                    <textarea id="location-description" placeholder="Mô tả (tùy chọn)"></textarea>
+                    <input type="hidden" id="location-id">
+                    <div style="display:flex;gap:8px;margin-top:8px;">
+                        <button id="add-location-btn" class="btn btn-add">Thêm điểm</button>
+                        <button id="update-location-btn" class="btn btn-update" style="display:none;">Cập nhật</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tour panel - ở TOP -->
+    <div class="sidebar" id="tour-panel" style="display:none;">
+        <div class="sidebar-header">
+            <h2><i class="fa-solid fa-bus"></i> Thông tin hành trình</h2>
+        </div>
+        <div class="sidebar-content">
+            <div class="tour-info-card">
+                <p>Điểm đến tiếp theo</p>
+                <h3 id="next-stop-name">---</h3>
+                <p>Khoảng cách</p>
+                <h3 id="distance-to-next">-- km</h3>
+                <p>Điểm đã qua</p>
+                <h3 id="current-stop-name">0/0</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- Location info panel -->
+    <div class="location-info-panel" id="location-info-panel">
+        <div class="location-info-header">
+            <h3 id="location-info-title">Tiêu đề</h3>
+            <button id="close-location-info" class="close-btn">&times;</button>
+        </div>
+        <div class="location-info-content">
+            <img id="location-info-image" src="" alt="" style="width:100%;height:auto;border-radius:6px;">
+            <p id="location-info-description"></p>
+        </div>
+    </div>
+
+    <!-- Control buttons - ở BOTTOM, fixed -->
+    <div id="start-tour-container" class="controls-container">
+        <button id="start-tour-btn" class="btn btn-start-tour">
+            <i class="fa-solid fa-route"></i> Bắt đầu hành trình
+        </button>
+        <button id="recalculate-route-btn" class="btn btn-recalculate" style="display:none;">
+            <i class="fa-solid fa-arrow-rotate-right"></i> Cập nhật
+        </button>
+        <button id="end-tour-btn" class="btn btn-end-tour" style="display:none;">
+            <i class="fa-solid fa-flag"></i> Kết thúc
+        </button>
+        <button id="current-location-btn" class="btn btn-current-location" style="display:none;">
+            <i class="fa-solid fa-location-crosshairs"></i> Vị trí
+        </button>
+    </div>
+
+    <!-- Speed indicator -->
+    <div id="speed-indicator" class="speed-indicator" style="display:none;">
+        <div class="speed-label">Tốc độ</div>
+        <div class="speed-value" id="speed-value">-- km/h</div>
+    </div>
+
+    <!-- Loader -->
+    <div id="loader" class="loader-container" style="display:none;">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    <script src="https://kit.fontawesome.com/yourkitid.js" crossorigin="anonymous"></script>
+</body>
+</html>
